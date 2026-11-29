@@ -14,6 +14,7 @@ import (
 	"webtyp.com/dom"
 	"webtyp.com/events/inprocess"
 	"webtyp.com/fmt"
+	"webtyp.com/layout"
 	"webtyp.com/layout/app"
 	"webtyp.com/layout/platformd"
 	"webtyp.com/model"
@@ -93,7 +94,7 @@ func TestChatScreenLiveWasm(t *testing.T) {
 	root := doc.Call("createElement", "div")
 	root.Set("id", "chat-live-root")
 	doc.Get("body").Call("appendChild", root)
-	if err := dom.Render("chat-live-root", chatMod.View()); err != nil {
+	if err := dom.Render("chat-live-root", &cardsUnderTest{c: chatMod.Cards()}); err != nil {
 		t.Fatalf("dom.Render: %v", err)
 	}
 
@@ -113,9 +114,9 @@ func TestChatScreenLiveWasm(t *testing.T) {
 		t.Fatalf("expected unread badge count 1 and visible, got count %q visible %v", badge.Count.Get(), badge.Visible.Get())
 	}
 
-	chatViewComp := chatMod.View()
+	chatViewComp := chatMod.Cards().PrimaryCard
 	if chatViewComp == nil {
-		t.Fatalf("chatMod.View() returned nil")
+		t.Fatalf("chatMod.Cards().PrimaryCard is nil")
 	}
 
 	// 2. Push message from u2 refreshes badge count
@@ -166,7 +167,7 @@ func TestChatScreenLiveWasm(t *testing.T) {
 	groot := doc.Call("createElement", "div")
 	groot.Set("id", "chat-groups-root")
 	doc.Get("body").Call("appendChild", groot)
-	if err := dom.Render("chat-groups-root", children[1].View()); err != nil {
+	if err := dom.Render("chat-groups-root", &cardsUnderTest{c: children[1].Cards()}); err != nil {
 		t.Fatalf("dom.Render groups: %v", err)
 	}
 	// Miembros: every participant (u1 included), Recepción's members (u1, u2) checked.
@@ -183,4 +184,21 @@ func TestChatScreenLiveWasm(t *testing.T) {
 	if checked != 2 {
 		t.Fatalf("checked members = %d, want 2 (Recepción = u1, u2)", checked)
 	}
+}
+
+// cardsUnderTest mounts a screen's cards as the chassis draws them: the main card first, then the side card's
+// bands in order.
+type cardsUnderTest struct {
+	dom.Element
+	c layout.Cards
+}
+
+func (s *cardsUnderTest) Render() *dom.Element {
+	root := dom.NewElement("div").Child(s.c.PrimaryCard)
+	for _, band := range []dom.Component{s.c.SecondaryCard.Controls, s.c.SecondaryCard.List, s.c.SecondaryCard.Footer} {
+		if band != nil {
+			root.Child(band)
+		}
+	}
+	return root
 }

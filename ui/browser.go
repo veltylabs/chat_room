@@ -9,6 +9,7 @@ import (
 	"webtyp.com/router"
 	"webtyp.com/svg"
 	"webtyp.com/time"
+	"webtyp.com/view"
 )
 
 type options struct {
@@ -32,7 +33,12 @@ func WithInbox(sub events.Subscriber, userID string) Option {
 	}
 }
 
-func NewChatComponent(caller router.Caller, zone time.Zone, tenantID string, opts ...Option) (dom.Component, error) {
+// NewChatCards arma el chat en las dos tarjetas que dibuja la app: la conversación en la principal y la bandeja
+// con las personas en la lateral. La principal también lleva el contador de no leídos y el latido que refresca
+// quién está conectado.
+//
+// Ejemplo: main, aside, err := NewChatCards(caller, zone, tenantID)
+func NewChatCards(caller router.Caller, zone time.Zone, tenantID string, opts ...Option) (dom.Component, view.SecondaryCard, error) {
 	o := &options{
 		label: DefaultLabel,
 	}
@@ -45,7 +51,7 @@ func NewChatComponent(caller router.Caller, zone time.Zone, tenantID string, opt
 		MaxBodyLength: chatroom.MaxBodyLength,
 	})
 	if err != nil {
-		return nil, err
+		return nil, view.SecondaryCard{}, err
 	}
 
 	count, visible := v.Unread()
@@ -68,7 +74,7 @@ func NewChatComponent(caller router.Caller, zone time.Zone, tenantID string, opt
 		})
 	}
 
-	return m.screen, nil
+	return m.screen, v.Cards().SecondaryCard, nil
 }
 
 type chatModule struct {
@@ -79,12 +85,11 @@ type chatModule struct {
 	lastUnread string
 }
 
-func (m *chatModule) ModelName() string                { return m.id }
-func (m *chatModule) Label() string                    { return m.label }
-func (m *chatModule) Icon() svg.Icon                   { return Icon(m.id) }
-func (m *chatModule) View() dom.Component              { return m.screen }
-func (m *chatModule) Activate()                        { m.onPush() }
-func (m *chatModule) Badge() *countbadge.CountBadge    { return m.badge }
+func (m *chatModule) ModelName() string             { return m.id }
+func (m *chatModule) Label() string                 { return m.label }
+func (m *chatModule) Icon() svg.Icon                { return Icon(m.id) }
+func (m *chatModule) Activate()                     { m.onPush() }
+func (m *chatModule) Badge() *countbadge.CountBadge { return m.badge }
 
 func (m *chatModule) onPush() {
 	m.view.Refresh()
@@ -105,16 +110,14 @@ type screen struct {
 	timer time.Timer
 }
 
+// Render pone la conversación en la tarjeta principal sin caja propia: la tarjeta la dibuja la app. Un <slot>
+// fuera de un shadow tree no ocupa lugar (display: contents).
 func (s *screen) Render() *dom.Element {
-	return dom.NewElement("div").
-		Attr("data-chat-screen", "").
-		StyleProp("height", "100%").
-		StyleProp("min-height", "0").
-		StyleProp("display", "flex").
-		StyleProp("flex-direction", "column").
-		StyleProp("overflow", "hidden").
-		Child(s.m.view)
+	return dom.NewElement(noBoxTag).Child(s.m.view)
 }
+
+// noBoxTag envuelve sin dibujar caja.
+const noBoxTag = "slot"
 
 func (s *screen) Badge() *countbadge.CountBadge {
 	return s.m.Badge()
@@ -134,5 +137,5 @@ func (s *screen) Init(ctx dom.Ctx) {
 func (s *screen) tick() {
 	s.m.view.RefreshPeople()
 	s.m.checkUnread()
-	s.timer = time.AfterFunc(chatroom.HeartbeatIntervalSeconds*1000, s.tick)
+	s.timer, _ = dom.AfterFunc(chatroom.HeartbeatIntervalSeconds*1000, s.tick)
 }

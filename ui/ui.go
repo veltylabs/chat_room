@@ -10,23 +10,25 @@ import (
 )
 
 func Screens(caller router.Caller, zone time.Zone, ids model.IDGenerator, tenantID string, opts ...Option) []view.Screen {
-	chatComp, _ := NewChatComponent(caller, zone, tenantID, opts...)
+	chatMain, chatAside, _ := NewChatCards(caller, zone, tenantID, opts...)
 
 	crudView, _ := crudview.New(crudview.Config{
 		ParentID:  GroupsID + ".list",
 		Presenter: chatroom.NewGroupView(caller),
 		IDs:       ids,
 	})
+	groups := crudView.Cards()
 	mTab := newMembersTab(caller, tenantID)
 
 	return []view.Screen{
 		{
-			ID:         ID,
-			Label:      DefaultLabel,
-			Icon:       string(Icon(ID)),
-			Component:  chatComp,
-			Permission: model.ResourceOf(&chatroom.RoomModel),
-			Help:       "Chat interno",
+			ID:            ID,
+			Label:         DefaultLabel,
+			Icon:          string(Icon(ID)),
+			PrimaryCard:   chatMain,
+			SecondaryCard: chatAside,
+			Permission:    model.ResourceOf(&chatroom.RoomModel),
+			Help:          "Chat interno",
 		},
 		{
 			ID:    GroupsID,
@@ -35,20 +37,22 @@ func Screens(caller router.Caller, zone time.Zone, ids model.IDGenerator, tenant
 			Help:  "Administrar grupos",
 			Children: []view.Screen{
 				{
-					ID:         GroupsID + ".list",
-					Label:      "Groups",
-					Icon:       string(Icon(GroupsID)),
-					Component:  crudView,
-					Permission: model.ResourceOf(&chatroom.RoomModel),
-					Help:       "Administrar grupos de chat",
+					ID:            GroupsID + ".list",
+					Label:         "Groups",
+					Icon:          string(Icon(GroupsID)),
+					PrimaryCard:   groups.PrimaryCard,
+					SecondaryCard: groups.SecondaryCard,
+					Focus:         groups.Focus,
+					Permission:    model.ResourceOf(&chatroom.RoomModel),
+					Help:          "Administrar grupos de chat",
 				},
 				{
-					ID:         GroupsID + ".members",
-					Label:      "Miembros",
-					Icon:       string(Icon(GroupsID)),
-					Component:  mTab,
-					Permission: model.ResourceOf(&chatroom.RoomModel),
-					Help:       "Administrar miembros de grupos de chat",
+					ID:          GroupsID + ".members",
+					Label:       "Miembros",
+					Icon:        string(Icon(GroupsID)),
+					PrimaryCard: mTab,
+					Permission:  model.ResourceOf(&chatroom.RoomModel),
+					Help:        "Administrar miembros de grupos de chat",
 				},
 			},
 		},
