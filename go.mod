@@ -44,5 +44,5 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/rpc v0.2.32 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/widget v0.6.57 // indirect
+	webtyp.com/widget v0.6.58 // indirect
 )
