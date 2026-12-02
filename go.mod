@@ -15,7 +15,7 @@ require (
 )
 
 require (
-	webtyp.com/components v0.8.83
+	webtyp.com/components v0.8.84
 	webtyp.com/crud v0.0.22
 	webtyp.com/dom v0.13.34
 	webtyp.com/html v0.0.30
