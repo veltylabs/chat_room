@@ -5,7 +5,7 @@ go 1.26.8
 require (
 	webtyp.com/ddl v0.0.59
 	webtyp.com/events v0.1.15
-	webtyp.com/fmt v1.0.4
+	webtyp.com/fmt v1.0.5
 	webtyp.com/input v0.2.5
 	webtyp.com/model v0.2.27
 	webtyp.com/orm v0.12.45
@@ -15,7 +15,7 @@ require (
 )
 
 require (
-	webtyp.com/components v0.8.81
+	webtyp.com/components v0.8.83
 	webtyp.com/crud v0.0.22
 	webtyp.com/dom v0.13.34
 	webtyp.com/html v0.0.30
@@ -29,7 +29,7 @@ require (
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.2 // indirect
 	webtyp.com/country v0.0.2 // indirect
-	webtyp.com/css v0.4.35 // indirect
+	webtyp.com/css v0.4.36 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
 	webtyp.com/erd v0.0.16 // indirect
 	webtyp.com/escape v0.1.0 // indirect
