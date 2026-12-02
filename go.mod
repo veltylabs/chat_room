@@ -19,7 +19,7 @@ require (
 	webtyp.com/crud v0.0.22
 	webtyp.com/dom v0.13.34
 	webtyp.com/html v0.0.30
-	webtyp.com/layout v0.3.144
+	webtyp.com/layout v0.3.147
 	webtyp.com/storage v0.2.8
 	webtyp.com/svg v0.3.43
 	webtyp.com/unixid v0.3.2
