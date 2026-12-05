@@ -4,13 +4,13 @@ go 1.27.4
 
 require (
 	webtyp.com/components v0.8.86
-	webtyp.com/crud v0.0.22
+	webtyp.com/crud v0.0.23
 	webtyp.com/ddl v0.0.59
 	webtyp.com/dom v0.13.35
 	webtyp.com/events v0.1.15
 	webtyp.com/fmt v1.0.5
 	webtyp.com/html v0.0.36
-	webtyp.com/input v0.2.5
+	webtyp.com/input v0.2.9
 	webtyp.com/layout v0.3.151
 	webtyp.com/model v0.2.29
 	webtyp.com/orm v0.12.46
@@ -34,7 +34,7 @@ require (
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
 	webtyp.com/files v0.0.4 // indirect
-	webtyp.com/filetype v0.1.1 // indirect
+	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/form v0.4.85 // indirect
 	webtyp.com/icons v0.0.47 // indirect
