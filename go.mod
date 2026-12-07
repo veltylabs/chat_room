@@ -29,7 +29,7 @@ require (
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/css v0.4.38 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
-	webtyp.com/erd v0.0.60 // indirect
+	webtyp.com/erd v0.0.65 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
 	webtyp.com/filepath v0.1.3 // indirect
