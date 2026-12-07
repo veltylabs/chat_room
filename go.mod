@@ -39,7 +39,7 @@ require (
 	webtyp.com/form v0.4.85 // indirect
 	webtyp.com/icons v0.0.48 // indirect
 	webtyp.com/json v0.5.40 // indirect
-	webtyp.com/lang v0.1.24 // indirect
+	webtyp.com/lang v0.1.25 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/preferences v0.0.2 // indirect
 	webtyp.com/rpc v0.2.44 // indirect
