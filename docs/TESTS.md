@@ -34,6 +34,6 @@
 | [TestPurgeExpired](../tests/retention_test.go) | La purga por retención elimina mensajes anteriores a la ventana de días configurada |
 | [TestScreen_SaveAndDeleteGroup](../tests/screen_save_test.go) | La interfaz de pantalla permite guardar y eliminar grupos mediante operaciones CRUD |
 | [TestSentinelErrors](../tests/sentinels_test.go) | Los errores centinela del paquete exponen textos descriptivos e inmutables |
-| [TestChatScreenLiveWasm](../tests/ui_live_browser_test.go) | Renderizado interactivo en navegador WASM del chat, contadores de no leídos y administración de miembros |
+| [TestChatScreen_LiveInBrowser](../tests/frontend/chat_screen_test.go) | Renderizado interactivo en navegador WASM del chat, contadores de no leídos y administración de miembros |
 | [TestUnreadAndReadReceipts](../tests/unread_test.go) | Cálculo de mensajes no leídos y actualización de confirmaciones de lectura |
 | [TestClockAndShortTime](../ui/time_internal_test.go) | Formateo horario y etiquetas relativas de tiempo según la zona de la instalación |

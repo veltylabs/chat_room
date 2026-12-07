@@ -1,10 +1,15 @@
 {
   "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
+    "Add and remove the people in a group": ["Agregar y quitar a las personas de un grupo", "添加或移除群组中的人员", "समूह में लोगों को जोड़ें या हटाएँ", "إضافة الأشخاص إلى مجموعة أو إزالتهم منها", "Adicionar e remover as pessoas de um grupo", "Ajouter et retirer les personnes d’un groupe", "Personen zu einer Gruppe hinzufügen und daraus entfernen", "Добавлять и удалять участников группы"],
     "Chat": ["Chat", "聊天", "बातचीत", "دردشة", "Bate-papo", "Discuter", "Plaudern", "Чат"],
     "Chat groups": ["Grupos de chat", "聊天群组", "चैट समूह", "مجموعات الدردشة", "Grupos de bate-papo", "Groupes de discussion", "Chat-Gruppen", "Группы чата"],
     "Create a group in the Groups section.": ["Cree un grupo en la sección Grupos.", "在群组部分创建一个群组。", "समूह अनुभाग में एक समूह बनाएँ।", "قم بإنشاء مجموعة في قسم المجموعات.", "Crie um grupo na seção Grupos.", "Créez un groupe dans la section Groupes.", "Erstellen Sie eine Gruppe im Bereich Gruppen.", "Создайте группу в разделе Группы."],
+    "Create, rename and delete chat groups": ["Crear, renombrar y eliminar grupos de chat", "创建、重命名和删除聊天群组", "चैट समूह बनाएँ, नाम बदलें और हटाएँ", "إنشاء مجموعات الدردشة وإعادة تسميتها وحذفها", "Criar, renomear e excluir grupos de bate-papo", "Créer, renommer et supprimer des groupes de discussion", "Chat-Gruppen erstellen, umbenennen und löschen", "Создавать, переименовывать и удалять группы чата"],
     "Groups": ["Grupos", "群组", "समूह", "مجموعات", "Grupos", "Groupes", "Gruppen", "Группы"],
+    "Groups and their members": ["Grupos y sus integrantes", "群组及其成员", "समूह और उनके सदस्य", "المجموعات وأعضاؤها", "Grupos e seus membros", "Groupes et leurs membres", "Gruppen und ihre Mitglieder", "Группы и их участники"],
+    "Internal chat": ["Chat interno", "内部聊天", "आंतरिक चैट", "الدردشة الداخلية", "Bate-papo interno", "Discussion interne", "Interner Chat", "Внутренний чат"],
+    "Members": ["Integrantes", "成员", "सदस्य", "الأعضاء", "Membros", "Membres", "Mitglieder", "Участники"],
     "Messages": ["Mensajes", "消息", "संदेश", "رسائل", "Mensagens", "Messages", "Nachrichten", "Сообщения"],
     "New message": ["Nuevo mensaje", "新消息", "नया संदेश", "رسالة جديدة", "Nova mensagem", "Nouveau message", "Neue Nachricht", "Новое сообщение"],
     "No group configured.": ["Ningún grupo configurado.", "未配置群组。", "कोई समूह कॉन्फ़िगर नहीं किया गया।", "لم يتم تكوين أي مجموعة.", "Nenhum grupo configurado.", "Aucun groupe configuré.", "Keine Gruppe konfiguriert.", "Группа не настроена."],
@@ -32,8 +37,8 @@
     "sender label": ["etiqueta de remitente", "发送者标签", "प्रेषक लेबल", "تسمية المرسل", "rótulo do remetente", "étiquette de l'expéditeur", "Absenderetikett", "метка отправителя"],
     "title": ["título", "标题", "शीर्षक", "عنوان", "título", "titre", "Titel", "название"],
     "unread": ["no leído", "未读", "अपठित", "غير مقروء", "não lido", "non lu", "ungelesen", "непрочитанный"],
-    "user a": ["usuario a", "", "", "", "", "", "", ""],
-    "user b": ["usuario b", "", "", "", "", "", "", ""],
-    "user ids": ["@user id@s", "", "", "", "", "", "", ""]
+    "user a": ["persona A", "用户 A", "उपयोगकर्ता A", "المستخدم أ", "pessoa A", "personne A", "Person A", "пользователь A"],
+    "user b": ["persona B", "用户 B", "उपयोगकर्ता B", "المستخدم ب", "pessoa B", "personne B", "Person B", "пользователь B"],
+    "user ids": ["personas", "用户", "उपयोगकर्ता", "المستخدمون", "pessoas", "personnes", "Personen", "пользователи"]
   }
 }

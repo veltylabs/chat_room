@@ -1,6 +1,4 @@
-//go:build browser
-
-package tests
+package frontend_test
 
 import (
 	"syscall/js"
@@ -41,9 +39,9 @@ func wasmClock() func() time.Nano {
 	}
 }
 
-func TestChatScreenLiveWasm(t *testing.T) {
+func TestChatScreen_LiveInBrowser(t *testing.T) {
 	tenant := "tenant-wasm"
-	ids := &mockIDGen{}
+	ids := &countingIDs{}
 	broker := &inprocess.Broker{}
 	db := orm.New(mem.New())
 
@@ -201,4 +199,12 @@ func (s *cardsUnderTest) Render() *dom.Element {
 		}
 	}
 	return root
+}
+
+// countingIDs entrega ids distintos y predecibles: id-1, id-2…
+type countingIDs struct{ n int }
+
+func (g *countingIDs) NewID() string {
+	g.n++
+	return fmt.Sprintf("id-%d", g.n)
 }
