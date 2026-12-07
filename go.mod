@@ -3,7 +3,7 @@ module github.com/veltylabs/chat_room
 go 1.27.4
 
 require (
-	webtyp.com/components v0.8.87
+	webtyp.com/components v0.8.94
 	webtyp.com/crud v0.0.34
 	webtyp.com/ddl v0.0.62
 	webtyp.com/dom v0.13.38
