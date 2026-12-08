@@ -30,7 +30,7 @@ require (
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/css v0.4.39 // indirect
-	webtyp.com/definitioncheck v0.0.10 // indirect
+	webtyp.com/definitioncheck v0.0.14 // indirect
 	webtyp.com/erd v0.0.65 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/fetch v0.1.34 // indirect
