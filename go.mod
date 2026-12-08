@@ -47,5 +47,5 @@ require (
 	webtyp.com/rpc v0.2.45 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/widget v0.6.60 // indirect
-	webtyp.com/widgetstyle v0.0.2 // indirect
+	webtyp.com/widgetstyle v0.0.4 // indirect
 )
