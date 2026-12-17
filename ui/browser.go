@@ -6,6 +6,7 @@ import (
 	"webtyp.com/dom"
 	"webtyp.com/events"
 	"webtyp.com/layout/chatview"
+	"webtyp.com/model"
 	"webtyp.com/router"
 	"webtyp.com/svg"
 	"webtyp.com/time"
@@ -16,6 +17,7 @@ type options struct {
 	label  string
 	sub    events.Subscriber
 	userID string
+	can    func(model.Resource, model.Action) bool
 }
 
 type Option func(*options)
@@ -30,6 +32,16 @@ func WithInbox(sub events.Subscriber, userID string) Option {
 	return func(o *options) {
 		o.sub = sub
 		o.userID = userID
+	}
+}
+
+// WithPermissions dice qué puede hacer la persona que entró (view.BrowserDeps.Can): la lista de grupos ofrece solo
+// esas acciones. Sin ella no se ofrece crear, editar ni borrar grupos.
+//
+// Ejemplo: ui.Screens(d.Caller, d.Zone, d.IDs, tenantID, ui.WithPermissions(d.Can))
+func WithPermissions(can func(model.Resource, model.Action) bool) Option {
+	return func(o *options) {
+		o.can = can
 	}
 }
 

@@ -12,10 +12,15 @@ import (
 func Screens(caller router.Caller, zone time.Zone, ids model.IDGenerator, tenantID string, opts ...Option) []view.Screen {
 	chatMain, chatAside, _ := NewChatCards(caller, zone, tenantID, opts...)
 
+	o := &options{}
+	for _, opt := range opts {
+		opt(o)
+	}
 	crudView, _ := crudview.New(crudview.Config{
 		ParentID:  GroupsID + ".list",
 		Presenter: chatroom.NewGroupView(caller),
 		IDs:       ids,
+		Can:       o.can,
 	})
 	groups := crudView.Cards()
 	mTab := newMembersTab(caller, tenantID)

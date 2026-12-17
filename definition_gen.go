@@ -4,7 +4,6 @@ package chatroom
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/crud"
 	"webtyp.com/storage"
 	"webtyp.com/time"
@@ -86,23 +85,6 @@ var Room_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneRoom(qb *orm.QB, model *Room) (*Room, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRoom(qb *orm.QB) (RoomList, error) {
-	var results RoomList
-	err := qb.ReadAll(
-		func() model.Model { return &Room{} },
-		func(m model.Model) { results = append(results, m.(*Room)) },
-	)
-	return results, err
-}
-
 type Member struct {
 	TenantId string
 	RoomId string
@@ -158,23 +140,6 @@ var Member_ = struct {
 	RoomId: "room_id",
 	UserId: "user_id",
 	LastReadAt: "last_read_at",
-}
-
-func ReadOneMember(qb *orm.QB, model *Member) (*Member, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllMember(qb *orm.QB) (MemberList, error) {
-	var results MemberList
-	err := qb.ReadAll(
-		func() model.Model { return &Member{} },
-		func(m model.Model) { results = append(results, m.(*Member)) },
-	)
-	return results, err
 }
 
 func (m *Member) SchemaExt() []model.FieldExt {
@@ -255,23 +220,6 @@ var Message_ = struct {
 	CreatedAt: "created_at",
 }
 
-func ReadOneMessage(qb *orm.QB, model *Message) (*Message, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllMessage(qb *orm.QB) (MessageList, error) {
-	var results MessageList
-	err := qb.ReadAll(
-		func() model.Model { return &Message{} },
-		func(m model.Model) { results = append(results, m.(*Message)) },
-	)
-	return results, err
-}
-
 func (m *Message) SchemaExt() []model.FieldExt {
 	return []model.FieldExt{
 		{Field: MessageModel.Fields[2], Ref: "chat_room", RefColumn: "id", OnDelete: ""},
@@ -328,23 +276,6 @@ var Presence_ = struct {
 	TenantId: "tenant_id",
 	UserId: "user_id",
 	LastSeen: "last_seen",
-}
-
-func ReadOnePresence(qb *orm.QB, model *Presence) (*Presence, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPresence(qb *orm.QB) (PresenceList, error) {
-	var results PresenceList
-	err := qb.ReadAll(
-		func() model.Model { return &Presence{} },
-		func(m model.Model) { results = append(results, m.(*Presence)) },
-	)
-	return results, err
 }
 
 type Direct struct {
@@ -407,23 +338,6 @@ var Direct_ = struct {
 	UserB: "user_b",
 	RoomId: "room_id",
 	CreatedAt: "created_at",
-}
-
-func ReadOneDirect(qb *orm.QB, model *Direct) (*Direct, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllDirect(qb *orm.QB) (DirectList, error) {
-	var results DirectList
-	err := qb.ReadAll(
-		func() model.Model { return &Direct{} },
-		func(m model.Model) { results = append(results, m.(*Direct)) },
-	)
-	return results, err
 }
 
 type Participant struct {

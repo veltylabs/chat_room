@@ -20,7 +20,7 @@
 | [TestMount_MatchesDefinition](../tests/crud_test.go) | Las operaciones montadas en el registro coinciden exactamente con la definición del módulo |
 | [TestCreate_PublishesChange](../tests/crud_test.go) | La creación de una sala publica el evento de cambio correspondiente a través del publicador |
 | [TestDefaultGrants_SignedInCanSend](../tests/crud_test.go) | Los permisos por defecto otorgan creación de mensajes a usuarios autenticados sin permisos de eliminación |
-| [TestDemo_Valid](../tests/demo_test.go) | La función `seed.Demo` genera una demostración ejecutable válida sobre WASM con pantallas y módulos |
+| [TestDemo_EveryCaseOpens](../tests/demo_test.go) | Cada caso de la demo (`seed.Demo`) abre en el navegador y muestra sus pantallas |
 | [TestOpenDirect](../tests/direct_test.go) | Abrir una conversación directa crea la sala y asocia a ambos participantes |
 | [TestDirectPrivacy](../tests/direct_test.go) | Una conversación directa solo es visible y accesible para sus dos participantes |
 | [TestExtraValidationAndErrorBranches](../tests/extra_branches_test.go) | Validación de nombres de grupo vacíos, usuarios no autenticados y parámetros fuera de rango |

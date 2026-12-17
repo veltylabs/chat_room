@@ -42,11 +42,11 @@ func Demo() (view.Demo, error) {
 	return view.Demo{
 		Label:      ui.DefaultLabel,
 		Timezone:   "America/Santiago",
-		ActingAs:   "u1",
+		Cases:      []view.DemoCase{{ActingAs: "u1"}},
 		Modules:    []crud.Module{mod},
 		Migrations: []ddl.Step{{Name: chatroom.ModelName, Run: migrate.Migrate}},
 		Screens: func(d view.BrowserDeps) []view.Screen {
-			return ui.Screens(d.Caller, d.Zone, ids, demoTenantID)
+			return ui.Screens(d.Caller, d.Zone, ids, demoTenantID, ui.WithPermissions(d.Can))
 		},
 	}, nil
 }

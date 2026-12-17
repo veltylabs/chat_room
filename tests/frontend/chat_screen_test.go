@@ -65,8 +65,9 @@ func TestChatScreen_LiveInBrowser(t *testing.T) {
 	caller := crud.LoopbackActingAs(broker, "u1", mod)
 
 	zone, _ := time.LoadZone("America/Santiago")
-	screens := ui.Screens(caller, zone, ids, tenant, ui.WithInbox(broker, "u1"))
-	menu, err := app.BuildMenu(screens, ids, func(model.Resource) bool { return true }, app.Tools{})
+	everyoneCan := func(model.Resource, model.Action) bool { return true }
+	screens := ui.Screens(caller, zone, ids, tenant, ui.WithInbox(broker, "u1"), ui.WithPermissions(everyoneCan))
+	menu, err := app.BuildMenu(screens, ids, everyoneCan, app.Tools{})
 	if err != nil {
 		t.Fatalf("app.BuildMenu failed: %v", err)
 	}
