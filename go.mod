@@ -9,9 +9,9 @@ require (
 	webtyp.com/dom v0.13.47
 	webtyp.com/events v0.1.23
 	webtyp.com/fmt v1.0.5
-	webtyp.com/html v0.0.36
+	webtyp.com/html v0.0.42
 	webtyp.com/input v0.2.20
-	webtyp.com/layout v0.3.198
+	webtyp.com/layout v0.3.199
 	webtyp.com/model v0.2.37
 	webtyp.com/orm v0.12.78
 	webtyp.com/router v0.5.28
